@@ -1,30 +1,36 @@
-\documentclass{article}
-\usepackage{sty/arxiv}
+\documentclass[11pt,letterpaper]{article}
 
+% Paper information
+\newcommand{\PaperTitle}{My Foolish Latex Template}
+\newcommand{\PaperAuthor}{Authors}
+\newcommand{\PaperAffiliation}{Affiliations}
+\newcommand{\PaperEmail}{hoge@fuga.com}
+\newcommand{\PaperProjectURL}{github.com}
+
+% Manuscript packages
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{stmaryrd}
 \usepackage{graphicx}
-\usepackage{url}
-\usepackage[T1]{fontenc}
-\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{wrapfig}
 \usepackage{algorithm}
 \usepackage[noEnd=true,indLines=true,commentColor=black]{sty/algpseudocodex}
-\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{sty/preprint}
 \usepackage{cleveref}
-\usepackage{sty/named}
 \usepackage{sty/custom}
-
-\title{My Foolish Latex Template}
-\author{Anonymous Author(s)}
-\date{two weeks before your deadline}
 
 \begin{document}
 \maketitle
 \input{abs}
+\PrintProjectPage
 \input{content}
 \input{ack}
-\bibliographystyle{sty/named}
+\bibliographystyle{unsrtnat}
 \bibliography{sty/ref-macro,ref}
-\input{appendix}
-
 \end{document}

@@ -10,7 +10,7 @@
 % version 2008-05-04 or later.
 %
 % This work has the LPPL maintenance status `maintained'.
-% 
+%
 % The Current Maintainer of this work is Christian Matt.
 %
 % This work consists of the files algpseudocodex.sty and algpseudocodex.tex	.
@@ -353,7 +353,7 @@
 % Must be followed by \State, \If, \For etc.
 % (optional) argument is style of box
 \newcommand{\BeginBox}[1][algpxDefaultBox]{%
-	\ignorespaces%	
+	\ignorespaces%
 	\FSUnshift{algpx@startNewCodeBoxQueue}{\thealgpx@codeBoxCount}% add to queue; processed by \algpx@startCodeCommand
 	%globally set tikz style (https://tex.stackexchange.com/a/47918)
 	\begingroup%

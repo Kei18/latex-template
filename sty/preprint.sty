@@ -1,0 +1,117 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sty/preprint}[Standalone preprint layout]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{newtxtext}
+\RequirePackage[margin=1in,headheight=22pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{newfloat}
+\RequirePackage{listings}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[hidelinks]{hyperref}
+
+% Colors
+\definecolor{accent}{HTML}{496778}
+\definecolor{ink}{HTML}{292824}
+\definecolor{muted}{HTML}{77746E}
+\definecolor{rule}{HTML}{D9D5CE}
+\definecolor{abstractbg}{HTML}{F2F5F6}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}{\color{ink}\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{ink}}{\color{ink}\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}{\thesubsubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.5ex minus 0.2ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.4ex minus 0.2ex}{0.5ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{\PaperTitle}}
+\fancyhead[R]{\small\textcolor{muted}{\PaperAuthor}}
+\fancyfoot[C]{\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+
+% Abstract
+\newtcolorbox{abstractbox}{
+  enhanced,
+  breakable,
+  colback=abstractbg,
+  colframe=abstractbg,
+  boxrule=0pt,
+  borderline west={2pt}{0pt}{accent},
+  sharp corners,
+  left=11pt,
+  right=11pt,
+  top=9pt,
+  bottom=9pt,
+  before skip=0.3em,
+  after skip=0.6em
+}
+\renewenvironment{abstract}{%
+  \begin{abstractbox}
+  \setlength{\parindent}{0pt}%
+  {\small\bfseries\color{accent}\MakeUppercase{Abstract}}\par\smallskip
+  \small
+}{%
+  \end{abstractbox}
+}
+
+% Listings
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off}
+\lstset{basicstyle=\footnotesize\ttfamily,numbers=left,numberstyle=\footnotesize,
+  xleftmargin=2em,aboveskip=0pt,belowskip=0pt,showstringspaces=false,
+  tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+% Title block
+\newlength{\preprintlabelwidth}
+\title{%
+  \begin{minipage}{\textwidth}\raggedright
+  \setlength{\parskip}{0pt}%
+  \settowidth{\preprintlabelwidth}{\scriptsize PREPRINT}%
+  \noindent{\color{accent}\vbox{%
+    \hbox{\scriptsize PREPRINT}%
+    \kern 2pt%
+    \hrule width \preprintlabelwidth height 0.4pt%
+  }}\par\vspace{1em}%
+  {\LARGE\bfseries\color{ink} \PaperTitle}%
+  \end{minipage}%
+}
+\author{%
+  \begin{minipage}{\textwidth}\raggedright
+  {\normalsize\bfseries\color{ink} \PaperAuthor}\\[0.15em]
+  \small\textcolor{muted}{\PaperAffiliation}\\[-0.2em]
+  \small\href{mailto:\PaperEmail}{\PaperEmail}
+  \end{minipage}%
+}
+\date{}
+
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \vspace*{0.4em}%
+  \noindent\@title\par
+  \vspace{0.3em}%
+  \noindent\@author\par
+  \vspace{0.2em}%
+}
+
+\newcommand{\PrintProjectPage}{%
+  \if\relax\detokenize\expandafter{\PaperProjectURL}\relax\else
+    \noindent{\small\textcolor{muted}{Project page: }\expandafter\url\expandafter{\PaperProjectURL}}%
+    \par
+  \fi
+}
