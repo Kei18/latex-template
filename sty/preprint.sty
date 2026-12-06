@@ -9,6 +9,7 @@
 \RequirePackage{newfloat}
 \RequirePackage{listings}
 \RequirePackage{titlesec}
+\RequirePackage{needspace}
 \RequirePackage{fancyhdr}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage[hidelinks]{hyperref}
@@ -26,6 +27,9 @@
 \setlength{\emergencystretch}{2em}
 \frenchspacing
 
+% Leave room for a subsection heading and the opening lines of text.
+\AddToHook{cmd/section/before}{\par\Needspace{7\baselineskip}}
+
 \titleformat{\section}
   {\Large\bfseries\color{ink}}{\color{ink}\thesection}{0.65em}{}
 \titleformat{\subsection}
@@ -38,7 +42,9 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\textcolor{muted}{\PaperTitle}}
-\fancyhead[R]{\small\textcolor{muted}{\PaperAuthor}}
+\fancyhead[R]{%
+  \small\textcolor{muted}{\renewcommand{\textsuperscript}[1]{}\PaperAuthor}%
+}
 \fancyfoot[C]{\textcolor{muted}{\thepage}}
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
@@ -93,9 +99,9 @@
 }
 \author{%
   \begin{minipage}{\textwidth}\raggedright
-  {\normalsize\bfseries\color{ink} \PaperAuthor}\\[0.15em]
-  \small\textcolor{muted}{\PaperAffiliation}\\[-0.2em]
-  \small\href{mailto:\PaperEmail}{\PaperEmail}
+    {\normalsize\bfseries\color{ink} \PaperAuthor}\\[0.15em]
+    \small\textcolor{muted}{\PaperAffiliation}\\[-0.2em]
+    \small\href{mailto:\PaperEmail}{\PaperEmail}
   \end{minipage}%
 }
 \date{}
