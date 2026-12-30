@@ -9,19 +9,26 @@
   Otherwise, use the language of their message.
 - Write the manuscript and repository documentation in American English.
 - Put each sentence on its own source line in the manuscript and repository documentation so Git diffs are easy to review.
+- Use a nonbreaking space (`~`) before `\cite{...}` to keep the citation with the preceding word, as in `Smith~\cite{smith2024}`.
 
 ## Manuscript organization
 
 - The main file is `main.tex`.
   Use `content.tex` for the main text, `abs.tex` for the abstract, `appendix.tex` for the appendix, and `ref.bib` for references.
-- In `ref.bib`, use the matching BibTeX string macro from `sty/ref-macro.bib` for conference proceedings and journal names whenever available (e.g., `booktitle = ijcai`).
 - Put figure and table LaTeX files in `fig/` and include them from `content.tex` with `\input{...}`.
   Put raw figure assets in `fig/raw/`.
   Follow `fig/tmp.tex` as an example.
 - Put each pseudocode algorithm in its own `.tex` file under `algo/` and include it from `content.tex` with `\input{...}`.
+
+## Packages and macros
+
+- Write pseudocode using the `algorithmic` environment provided by `sty/algpseudocodex.sty`.
+- Reuse existing macros from `sty/custom.sty` for mathematical notation and pseudocode whenever applicable.
 - Use the `booktabs` package when creating LaTeX tables.
+- Use `siunitx` for quantities with units, such as `\SI{30}{\second}`.
 - Use `cleveref` for manuscript cross-references, with `\cref{...}` in running text and `\Cref{...}` at the beginning of a sentence.
-- Use a nonbreaking space (`~`) before `\cite{...}` to keep the citation with the preceding word, as in `Smith~\cite{smith2024}`.
+- In `ref.bib`, use the matching BibTeX string macro from `sty/ref-macro.bib` for conference proceedings and journal names whenever available (e.g., `booktitle = ijcai`).
+- For each of the `pages` and `volume` fields in `ref.bib`, either include the field in every applicable entry or omit it from all entries.
 
 ## Editing and verification
 
