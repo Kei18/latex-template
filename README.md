@@ -1,6 +1,8 @@
 My Foolish Latex Template
 ---
 
+See [AGENTS.md](AGENTS.md) for manuscript conventions, file organization, and checks to run before committing.
+
 ## Info
 
 - target: xxxx-yy
@@ -40,25 +42,25 @@ pre-commit install
 For each commit, formatting is automatically performed.
 
 ### Directory Structure
-```sh
+
+```text
+|-- AGENTS.md          # manuscript and repository conventions
 |-- README.md
+|-- main.tex           # entry point and venue-specific setup
+|-- content.tex        # main text, preferably kept in one file
 |-- abs.tex            # abstract
-|-- ack.tex            # acknowledgements
-|-- algo               # algorithms
-|   `-- search.tex
+|-- ack.tex            # acknowledgments
 |-- appendix.tex       # appendix
-|-- content.tex        # body, my recommendation: do not split!
-|-- drafts             # not complete but wanna share
-|-- fig
-|   |-- raw            # jpg, png, pdf
-|   |   `-- tmp.jpg
-|   `-- tmp.tex        # latex file, do not write \figure in content.tex
-|-- ref.bib
-|-- sty
-|   |-- algpseudocodex.sty
-|   `-- mystyle.sty    # macro
-|-- submission         # PDF, appendix, code.zip, etc
-|-- table              # tables
-|   `-- table.tex
-`-- xxxx-main.tex      # main file
+|-- ref.bib            # references
+|-- algo/              # pseudocode
+|   `-- search.tex
+|-- fig/               # figures and tables included from content.tex
+|   |-- raw/           # source images
+|   |-- table.tex
+|   `-- tmp.tex
+`-- sty/
+    |-- algpseudocodex.sty
+    |-- custom.sty     # manuscript macros
+    |-- preprint.sty
+    `-- ref-macro.bib  # BibTeX venue names
 ```
