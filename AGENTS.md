@@ -10,11 +10,16 @@
 - Write the manuscript and repository documentation in American English.
 - Put each sentence on its own source line in the manuscript and repository documentation so Git diffs are easy to review.
 - Use a nonbreaking space (`~`) before `\cite{...}` to keep the citation with the preceding word, as in `Smith~\cite{smith2024}`.
+- In math mode, group digits in large integers in threes from the right using `{,}`, as in `$10{,}000$` or `$1{,}000{,}000$`.
 
 ## Manuscript organization
 
+Keep the repository root uncluttered by organizing supporting files by purpose.
+
+- Store LaTeX style files (`.sty`) under `sty/`.
 - The main file is `main.tex`.
   Use `content.tex` for the main text, `abs.tex` for the abstract, `appendix.tex` for the appendix, and `ref.bib` for references.
+  Keep venue-specific setup in `main.tex` so the same `content.tex` can be included when switching to another venue's template.
 - Put figure and table LaTeX files in `fig/` and include them from `content.tex` with `\input{...}`.
   Put raw figure assets in `fig/raw/`.
   Follow `fig/tmp.tex` as an example.
